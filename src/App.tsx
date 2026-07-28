@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
-import { StoreProvider } from '@/context/StoreContext'
+import { StoreProvider, useStore } from '@/context/StoreContext'
 import { Toaster } from '@/components/Toaster'
 import { ErrorBanner } from '@/components/ErrorBanner'
 import { ExportImportPanel } from '@/components/ExportImportPanel'
@@ -18,6 +18,14 @@ const navItems = [
 ]
 
 function Layout({ children }: { children: React.ReactNode }) {
+  const { loading } = useStore()
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-muted-foreground text-sm">
+        Loading…
+      </div>
+    )
+  }
   return (
     <div className="min-h-screen flex flex-col">
       <ErrorBanner />
